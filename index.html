@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joseph Kimondo | IT & Audio Architect</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/wavesurfer.js@7"></script>
+
+    <style>
+        :root {
+            --bg: #050506;
+            --surface: #0f0f12;
+            --it-glow: #00f2ff;
+            --audio-glow: #ff007a;
+            --text: #ffffff;
+            --text-dim: #a0a0a5;
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%; padding: 20px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(5, 5, 6, 0.8); backdrop-filter: blur(10px);
+            z-index: 1000; border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .logo { font-weight: 900; letter-spacing: 2px; color: var(--it-glow); }
+
+        /* --- Hero with Canvas Animation --- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        #bgCanvas {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 1;
+            opacity: 0.4;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .profile-img {
+            width: 180px; height: 180px;
+            border-radius: 50%;
+            border: 4px solid var(--it-glow);
+            box-shadow: 0 0 30px var(--it-glow);
+            margin-bottom: 20px;
+            object-fit: cover;
+            background: #222; /* Placeholder if image missing */
+        }
+
+        h1 { font-size: clamp(2rem, 6vw, 4.5rem); margin: 10px 0; line-height: 1; }
+        .accent-it { color: var(--it-glow); }
+        .accent-audio { color: var(--audio-glow); }
+
+        /* --- Buttons --- */
+        .btn-group { margin-top: 30px; display: flex; gap: 15px; }
+        .btn {
+            padding: 12px 30px; border-radius: 5px; text-decoration: none;
+            font-weight: bold; transition: 0.4s; text-transform: uppercase;
+        }
+        .btn-it { border: 1px solid var(--it-glow); color: var(--it-glow); }
+        .btn-it:hover { background: var(--it-glow); color: #000; box-shadow: 0 0 30px var(--it-glow); }
+        .btn-audio { border: 1px solid var(--audio-glow); color: var(--audio-glow); }
+        .btn-audio:hover { background: var(--audio-glow); color: #000; box-shadow: 0 0 30px var(--audio-glow); }
+
+        /* --- Sections --- */
+        section { padding: 100px 10%; }
+        .section-title { font-size: 2.5rem; text-align: center; margin-bottom: 50px; }
+
+        .terminal-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;
+        }
+        .terminal-card {
+            background: var(--surface); padding: 25px; border-radius: 10px;
+            border: 1px solid #222; font-family: 'Fira Code', monospace;
+        }
+        .terminal-card h3 { color: var(--it-glow); margin-top: 0; }
+
+        .player-container {
+            background: var(--surface); padding: 40px; border-radius: 20px;
+            border: 1px solid rgba(255, 0, 122, 0.2);
+        }
+
+        /* --- WhatsApp Floating --- */
+        .whatsapp-float {
+            position: fixed; bottom: 30px; right: 30px;
+            background: #25d366; color: white; width: 60px; height: 60px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3); z-index: 2000;
+            transition: 0.3s;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 0 20px #25d366; }
+
+        footer { text-align: center; padding: 50px; color: var(--text-dim); border-top: 1px solid #111; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">JOSEPH_KIMONDO</div>
+        <div class="nav-links">
+            <a href="mailto:jkimondo26@gmail.com" style="margin-right:20px; color:white;">jkimondo26@gmail.com</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <canvas id="bgCanvas"></canvas>
+        <div class="hero-content">
+            <img src="https://via.placeholder.com/180/00f2ff/000000?text=JK" alt="Joseph Kimondo" class="profile-img" data-aos="zoom-in">
+            <h1 data-aos="fade-up">JOSEPH <span class="accent-it">KIMONDO</span></h1>
+            <p data-aos="fade-up" data-aos-delay="200">IT Consultant | Music Producer | Sound Engineer</p>
+            <div class="btn-group" data-aos="fade-up" data-aos-delay="400">
+                <a href="#it" class="btn btn-it">IT Services</a>
+                <a href="#music" class="btn btn-audio">Audio Works</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="it">
+        <h2 class="section-title">Technical <span class="accent-it">Systems</span></h2>
+        <div class="terminal-grid">
+            <div class="terminal-card" data-aos="fade-right">
+                <h3>> Infrastructure</h3>
+                <p>Strategic IT consulting and network optimization for modern enterprises.</p>
+            </div>
+            <div class="terminal-card" data-aos="fade-right" data-aos-delay="100">
+                <h3>> Security</h3>
+                <p>End-to-end cybersecurity audits and system hardening.</p>
+            </div>
+            <div class="terminal-card" data-aos="fade-right" data-aos-delay="200">
+                <h3>> Support</h3>
+                <p>Reliable technical support and software deployment management.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="music">
+        <h2 class="section-title">Sound <span class="accent-audio">Engineering</span></h2>
+        <div class="player-container" data-aos="fade-up">
+            <div class="player-info">
+                <h3>Production Showcase</h3>
+                <p>Mix & Master Precision</p>
+            </div>
+            <div id="waveform"></div>
+            <div style="display:flex; align-items:center; gap:15px;">
+                <button id="playBtn" style="background:var(--audio-glow); border:none; padding:15px; border-radius:50%; cursor:pointer; color:white;">
+                    <i data-lucide="play"></i>
+                </button>
+                <span id="timer">00:00</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Get In <span class="accent-it">Touch</span></h2>
+        <div style="text-align: center; max-width: 600px; margin: 0 auto;" data-aos="fade-up">
+            <p>Ready to start a project? Reach out directly.</p>
+            <h3>Email: jkimondo26@gmail.com</h3>
+            <h3>Phone: 0792877670</h3>
+            <br>
+            <a href="https://wa.me/254792877670" class="btn btn-it">Message on WhatsApp</a>
+        </div>
+    </section>
+
+    <a href="https://wa.me/254792877670" class="whatsapp-float" target="_blank">
+        <i data-lucide="message-circle"></i>
+    </a>
+
+    <footer>
+        <p>&copy; 2024 Joseph Kimondo. All Rights Reserved.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true });
+        lucide.createIcons();
+
+        // --- Waveform Background Animation ---
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, lines = [];
+
+        function initCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', initCanvas);
+        initCanvas();
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.strokeStyle = '#00f2ff';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            
+            let time = Date.now() * 0.002;
+            for (let x = 0; x < width; x += 20) {
+                let y = height / 2 + Math.sin(x * 0.005 + time) * 50;
+                ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+
+            ctx.strokeStyle = '#ff007a';
+            ctx.beginPath();
+            for (let x = 0; x < width; x += 20) {
+                let y = height / 2 + Math.cos(x * 0.005 + time) * 70;
+                ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // --- Audio Player ---
+        const wavesurfer = WaveSurfer.create({
+            container: '#waveform',
+            waveColor: '#333',
+            progressColor: '#ff007a',
+            height: 80,
+            barWidth: 2,
+        });
+        wavesurfer.load('https://www.sample-videos.com/audio/mp3/wave.mp3'); // Replace with your track
+
+        const playBtn = document.getElementById('playBtn');
+        playBtn.addEventListener('click', () => {
+            wavesurfer.playPause();
+            const isPlaying = wavesurfer.isPlaying();
+            playBtn.innerHTML = isPlaying ? '<i data-lucide="pause"></i>' : '<i data-lucide="play"></i>';
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
